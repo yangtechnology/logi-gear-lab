@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Logi Gear Lab｜30 秒測出你的大學生命定裝備</title>
+  <style>
+    :root {
+      --bg: #07090e;
+      --surface: rgba(20, 24, 34, 0.78);
+      --surface-hover: rgba(30, 36, 52, 0.92);
+      --border: rgba(255, 255, 255, 0.1);
+      --border-active: #00b8fc;
+      --text: #f5f7fa;
+      --muted: #94a3b8;
+      --accent: #00b8fc;
+      --accent-2: #7c3aed;
+      --success: #10b981;
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang TC", "Noto Sans TC", sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(0, 184, 252, 0.14), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(124, 58, 237, 0.14), transparent 45%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 640px;
+      margin: auto 0;
+    }
+
+    /* Header */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: 0.04em;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 12px;
+    }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      animation: fadeUp 0.4s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hidden { display: none !important; }
+
+    /* Hero */
+    .hero-tag {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(26px, 5vw, 34px);
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 28px;
+    }
+
+    .feature-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 32px;
+    }
+
+    .pill {
+      font-size: 12px;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    /* Buttons */
+    .btn {
+      width: 100%;
+      padding: 15px 20px;
+      border-radius: 14px;
+      border: none;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #00b8fc, #2563eb);
+      color: #ffffff;
+      box-shadow: 0 8px 24px rgba(0, 184, 252, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px rgba(0, 184, 252, 0.38);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.11);
+    }
+
+    /* Progress */
+    .progress-wrap {
+      margin-bottom: 24px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.35s ease;
+    }
+
+    /* Question */
+    .q-title {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      line-height: 1.4;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .option-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-active);
+      transform: translateX(4px);
+    }
+
+    .option-main {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .option-sub {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .back-link {
+      margin-top: 18px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 13px;
+      cursor: pointer;
+      padding: 4px 0;
+    }
+
+    .back-link:hover { color: var(--text); }
+
+    /* Result */
+    .result-header {
+      text-align: center;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .persona-code {
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 0.14em;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .persona-title {
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .persona-desc {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .gear-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 520px) {
+      .gear-grid { grid-template-columns: 1fr; }
+      .card { padding: 28px 20px; }
+    }
+
+    .gear-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .gear-type {
+      font-size: 11px;
+      color: var(--accent);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .gear-name {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .gear-spec {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Metrics */
+    .metrics {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+
+    .section-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 12px;
+      letter-spacing: 0.05em;
+    }
+
+    .metric-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+
+    .metric-row:last-child { margin-bottom: 0; }
+
+    .metric-name {
+      width: 72px;
+      color: #cbd5e1;
+      flex-shrink: 0;
+    }
+
+    .metric-bar {
+      flex: 1;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .metric-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), #60a5fa);
+      border-radius: 999px;
+    }
+
+    .metric-val {
+      width: 34px;
+      text-align: right;
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .review-box {
+      background: rgba(0, 184, 252, 0.06);
+      border: 1px solid rgba(0, 184, 252, 0.22);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 24px;
+      font-size: 13.5px;
+      color: #e2e8f0;
+    }
+
+    .review-box strong {
+      display: block;
+      color: var(--accent);
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+
+    .action-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #10b981;
+      color: #052e16;
+      font-weight: 600;
+      font-size: 13px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        LOGI GEAR LAB
+      </div>
+      <div class="badge">校園神隊友 · 互動企劃</div>
+    </div>
+
+    <!-- Start Screen -->
+    <section id="screen-start" class="card">
+      <span class="hero-tag">Campus Setup Diagnostic</span>
+      <h1>30 秒測出你的<br>大學生 Logitech 命定裝備</h1>
+      <p class="subtitle">
+        寫程式、趕報告、還是半夜跟室友開黑？透過 5 個真實校園使用情境，幫你從 Logitech 與 Logitech G 生態系中，精準配對最適合的鍵鼠組合與軟體設定。
+      </p>
+      <div class="feature-pills">
+        <span class="pill">Logitech G 競技級</span>
+        <span class="pill">MX 開發者工作流</span>
+        <span class="pill">宿舍靜音友善</span>
+        <span class="pill">Logi Options+ / G HUB</span>
+      </div>
+      <button class="btn btn-primary" onclick="startQuiz()">開始裝備診斷 →</button>
+    </section>
+
+    <!-- Quiz Screen -->
+    <section id="screen-quiz" class="card hidden">
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="q-step">QUESTION 1 / 5</span>
+          <span id="q-percent">20%</span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+      <h2 id="q-title" class="q-title"></h2>
+      <div id="q-options" class="options"></div>
+      <button id="btn-back" class="back-link hidden" onclick="prevQuestion()">← 返回上一題</button>
+    </section>
+
+    <!-- Result Screen -->
+    <section id="screen-result" class="card hidden">
+      <div class="result-header">
+        <div id="res-code" class="persona-code"></div>
+        <h2 id="res-title" class="persona-title"></h2>
+        <p id="res-desc" class="persona-desc"></p>
+      </div>
+
+      <div class="gear-grid">
+        <div class="gear-box">
+          <div class="gear-type">推薦滑鼠 · MOUSE</div>
+          <div id="res-mouse" class="gear-name"></div>
+          <div id="res-mouse-spec" class="gear-spec"></div>
+        </div>
+        <div class="gear-box">
+          <div class="gear-type">推薦鍵盤 · KEYBOARD</div>
+          <div id="res-kb" class="gear-name"></div>
+          <div id="res-kb-spec" class="gear-spec"></div>
+        </div>
+      </div>
+
+      <div class="metrics">
+        <div class="section-label">SETUP 能力雷達分析</div>
+        <div id="res-metrics"></div>
+      </div>
+
+      <div class="review-box">
+        <strong>硬核玩家實測筆記 ＆ 軟體生態建議</strong>
+        <span id="res-review"></span>
+      </div>
+
+      <div class="action-stack">
+        <a href="https://store.logitech.tw/" target="_blank" rel="noopener" class="btn btn-primary">
+          前往 Logitech 官方旗艦店探索 →
+        </a>
+        <div class="action-row">
+          <button class="btn btn-secondary" onclick="copyResult()">複製診斷結果</button>
+          <button class="btn btn-secondary" onclick="restartQuiz()">重新測驗</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    Built for Logitech 校園神隊友 · Created by 楊定豊 (Ting-li)
+  </footer>
+
+  <div id="toast" class="toast">已複製你的裝備診斷結果！</div>
+
+  <script>
+    const questions = [
+      {
+        title: "你在宿舍或圖書館，最常進入哪種高強度狀態？",
+        options: [
+          { main: "寫程式 / 跑數據 / 多視窗極致切換", sub: "需要精準滾輪、快捷巨集與長時間舒適手感", score: { dev: 3, nomad: 1 } },
+          { main: "競技排位賽 / FPS 槍戰 / 追求零延遲", sub: "毫秒之差決定勝負，硬體反應速度不能妥協", score: { pro: 3, value: 1 } },
+          { main: "教室、圖書館、咖啡廳每天背筆電移動", sub: "輕薄好塞進背包，跨筆電平板切換要順手", score: { nomad: 3, dev: 1 } },
+          { main: "偶爾打 Game、平常做報告，追求高 CP 值", sub: "不想花大錢，但要有感升級無線桌面體驗", score: { value: 3, pro: 1 } }
+        ]
+      },
+      {
+        title: "半夜 2 點趕專案或開黑時，室友對你鍵鼠聲音的容忍度？",
+        options: [
+          { main: "極度要求靜音，吵到室友會出事", sub: "低噪音微動、靜音軸或薄膜手感優先", score: { dev: 2, nomad: 2 } },
+          { main: "喜歡紮實段落感，機械軸敲起來才過癮", sub: "有獨立空間或室友也是同道中人", score: { pro: 2, value: 1 } },
+          { main: "要快又要穩，短鍵程或線性軸最順手", sub: "兼顧觸發速度與長時間輸入不疲勞", score: { pro: 2, dev: 2 } }
+        ]
+      },
+      {
+        title: "你的日常桌面與裝置配置比較接近哪一種？",
+        options: [
+          { main: "筆電 + 外接螢幕 + 平板，多裝置同時開工", sub: "痛恨每次都要拔插接收器或重配藍牙", score: { dev: 3, nomad: 2 } },
+          { main: "宿舍固定戰場，追求乾淨俐落的無線電競 Setup", sub: "大鼠墊、無束縛甩槍，視覺與效能都要在線", score: { pro: 3, value: 1 } },
+          { main: "空間有限的宿舍小桌或咖啡廳圓桌", sub: "精簡 75% / TKL 配置，把空間留給滑鼠移動", score: { nomad: 2, value: 2 } }
+        ]
+      },
+      {
+        title: "哪一項「技術黑科技」最能打中你？",
+        options: [
+          { main: "Logi Options+ Smart Actions 一鍵自動化", sub: "把重複操作寫成巨集，按一顆鍵直接啟動工作流", score: { dev: 3 } },
+          { main: "LIGHTSPEED 無線技術 + 極致輕量化設計", sub: "比有線更快的無線回報率，甩槍毫無阻力", score: { pro: 3 } },
+          { main: "Easy-Switch 三裝置秒切 + 超長續航", sub: "帶出門完全不用擔心電量，隨時切換手機平板", score: { nomad: 3 } },
+          { main: "HERO 感應器高能效，一顆電池撐超久", sub: "親民價格就能體驗旗艦級追蹤精準度", score: { value: 3 } }
+        ]
+      },
+      {
+        title: "這次升級桌面裝備，你的心理預算落在哪？",
+        options: [
+          { main: "務實入門（NT$ 1,000 – 2,500）", sub: "學生族首選，每一分錢都要花在刀口上", score: { value: 3, nomad: 2 } },
+          { main: "進階甜蜜點（NT$ 2,500 – 5,000）", sub: "願意為手感、靜音與軟體生態多投資一點", score: { dev: 2, nomad: 1, value: 1 } },
+          { main: "一次攻頂不妥協（NT$ 5,000+）", sub: "裝備天天用，直接買到位省得之後再換", score: { pro: 3, dev: 3 } }
+        ]
+      }
+    ];
+
+    const profiles = {
+      pro: {
+        code: "TYPE 01 // PRO GAMING LAB",
+        title: "極致競技特工",
+        desc: "你對延遲與重量極度敏感，任何多餘的阻力都是干擾。你需要的是賽場等級的極速反應與無束縛無線體驗。",
+        mouse: "Logitech G PRO X SUPERLIGHT 2",
+        mouseSpec: "60g 極致輕量｜LIGHTFORCE 混合微動｜HERO 2 感應器，FPS 甩槍與精準定位標竿。",
+        kb: "Logitech G PRO X TKL / G515 TKL",
+        kbSpec: "精簡無數字區設計釋放滑鼠空間，搭配 LIGHTSPEED 無線連線，桌面乾淨又具競技感。",
+        metrics: [
+          { name: "競技反應", val: 98 },
+          { name: "桌面美學", val: 92 },
+          { name: "軟體調校", val: 90 },
+          { name: "靜音友善", val: 68 }
+        ],
+        review: "建議搭配 Logitech G HUB 針對不同遊戲建立獨立設定檔（Profile），開啟遊戲自動切換 DPI 與鍵位綁定，平時寫報告也能維持穩定的低敏手感。"
+      },
+      dev: {
+        code: "TYPE 02 // PRODUCTIVITY ARCHITECT",
+        title: "全端效率架構師",
+        desc: "你的戰場在程式碼、試算表與多視窗之間。比起炫目燈效，你更在意無段疾速滾輪、靜音微動與極致工作流自動化。",
+        mouse: "Logitech MX Master 3S",
+        mouseSpec: "MagSpeed 電磁滾輪每秒千行｜靜音點擊不吵室友｜8000 DPI 連玻璃桌面都能用。",
+        kb: "Logitech MX Keys Mini / Mechanical Mini",
+        kbSpec: "精巧 75% 佈局搭配智慧背光，支援三裝置 Easy-Switch，筆電、桌機、平板無縫切換。",
+        metrics: [
+          { name: "多工效率", val: 98 },
+          { name: "靜音友善", val: 95 },
+          { name: "軟體生態", val: 96 },
+          { name: "攜帶機動", val: 80 }
+        ],
+        review: "強烈推薦打開 Logi Options+ 的 Smart Actions：把側鍵綁定成「一鍵開啟 IDE + 終端機 + 文件」或跨螢幕複製貼上，效率提升非常有感。"
+      },
+      nomad: {
+        code: "TYPE 03 // CAMPUS NOMAD",
+        title: "高機動校園游牧者",
+        desc: "教室、圖書館、咖啡廳都是你的據點。你追求極簡輕量、隨拿隨走，同時要兼顧安靜與高顏值桌面風格。",
+        mouse: "Logitech Pebble 2 M350s / Lift 垂直滑鼠",
+        mouseSpec: "極輕薄靜音設計（若長時間趕報告可升級 Lift 減少手腕負擔），塞進筆電包毫無存在感。",
+        kb: "Logitech Pebble Keys 2 K380s",
+        kbSpec: "超輕量多工藍牙鍵盤，一鍵切換筆電、iPad 與手機，圖書館打字安靜不尷尬。",
+        metrics: [
+          { name: "攜帶機動", val: 98 },
+          { name: "靜音友善", val: 96 },
+          { name: "多工效率", val: 86 },
+          { name: "競技反應", val: 65 }
+        ],
+        review: "用 Logi Options+ 把頂排 F 鍵自訂成截圖、靜音與常用網頁快捷鍵，搭配 iPad 上課做筆記時，不用一直伸手點螢幕，節奏順很多。"
+      },
+      value: {
+        code: "TYPE 04 // SMART ALL-ROUNDER",
+        title: "務實全能玩家",
+        desc: "你懂得精打細算，要在有限預算內榨出最大效能——平常寫作業順手，下課開黑也能穩穩輸出。",
+        mouse: "Logitech G304 LIGHTSPEED",
+        mouseSpec: "大學生神鼠｜HERO 感應器 + LIGHTSPEED 低延遲無線，一顆 AA 電池續航超長，CP 值無敵。",
+        kb: "Logitech G413 SE TKL / Signature K650",
+        kbSpec: "依需求二選一：偏重打 Game 選 G413 SE 紮實機械軸；偏重文書與舒適手托選 K650。",
+        metrics: [
+          { name: "性價比", val: 99 },
+          { name: "競技反應", val: 88 },
+          { name: "續航耐用", val: 94 },
+          { name: "攜帶機動", val: 84 }
+        ],
+        review: "G304 是最推薦給大一新生的第一顆無線電競鼠：在 G HUB 裡可把 DPI 切換鍵改成截圖或語音靜音，從寫報告到打排位一顆搞定。"
+      }
+    };
+
+    let currentIdx = 0;
+    let history = [];
+    let currentProfile = null;
+
+    function startQuiz() {
+      currentIdx = 0;
+      history = [];
+      document.getElementById("screen-start").classList.add("hidden");
+      document.getElementById("screen-result").classList.add("hidden");
+      document.getElementById("screen-quiz").classList.remove("hidden");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = questions[currentIdx];
+      const pct = Math.round(((currentIdx + 1) / questions.length) * 100);
+      document.getElementById("q-step").textContent = `QUESTION ${currentIdx + 1} / ${questions.length}`;
+      document.getElementById("q-percent").textContent = `${pct}%`;
+      document.getElementById("progress-fill").style.width = `${pct}%`;
+      document.getElementById("q-title").textContent = q.title;
+
+      const optionsEl = document.getElementById("q-options");
+      optionsEl.innerHTML = "";
+      q.options.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.innerHTML = `<span class="option-main">${opt.main}</span><span class="option-sub">${opt.sub}</span>`;
+        btn.onclick = () => selectOption(opt.score);
+        optionsEl.appendChild(btn);
+      });
+
+      document.getElementById("btn-back").classList.toggle("hidden", currentIdx === 0);
+    }
+
+    function selectOption(scoreObj) {
+      history[currentIdx] = scoreObj;
+      if (currentIdx < questions.length - 1) {
+        currentIdx++;
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentIdx > 0) {
+        currentIdx--;
+        renderQuestion();
+      }
+    }
+
+    function showResult() {
+      const totals = { pro: 0, dev: 0, nomad: 0, value: 0 };
+      history.forEach(item => {
+        Object.keys(item).forEach(k => { totals[k] += item[k]; });
+      });
+
+      const winnerKey = Object.keys(totals).reduce((a, b) => totals[a] >= totals[b] ? a : b);
+      currentProfile = profiles[winnerKey];
+
+      document.getElementById("res-code").textContent = currentProfile.code;
+      document.getElementById("res-title").textContent = currentProfile.title;
+      document.getElementById("res-desc").textContent = currentProfile.desc;
+      document.getElementById("res-mouse").textContent = currentProfile.mouse;
+      document.getElementById("res-mouse-spec").textContent = currentProfile.mouseSpec;
+      document.getElementById("res-kb").textContent = currentProfile.kb;
+      document.getElementById("res-kb-spec").textContent = currentProfile.kbSpec;
+      document.getElementById("res-review").textContent = currentProfile.review;
+
+      const metricsEl = document.getElementById("res-metrics");
+      metricsEl.innerHTML = currentProfile.metrics.map(m => `
+        <div class="metric-row">
+          <span class="metric-name">${m.name}</span>
+          <div class="metric-bar"><div class="metric-fill" style="width:${m.val}%"></div></div>
+          <span class="metric-val">${m.val}</span>
+        </div>
+      `).join("");
+
+      document.getElementById("screen-quiz").classList.add("hidden");
+      document.getElementById("screen-result").classList.remove("hidden");
+    }
+
+    function restartQuiz() {
+      startQuiz();
+    }
+
+    function copyResult() {
+      if (!currentProfile) return;
+      const text = `【Logi Gear Lab 裝備診斷結果】\n我的類型：${currentProfile.title}\n推薦滑鼠：${currentProfile.mouse}\n推薦鍵盤：${currentProfile.kb}\n👉 30 秒測出你的大學生 Logitech 命定裝備：${window.location.href}`;
+      navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById("toast");
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 2200);
+      });
+    }
+  </script>
+</body>
+</html>
